@@ -4,6 +4,26 @@ All notable changes to Cyzer Notes are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-26
+
+### Added
+
+- Haze frosted glass (Haze 1.6.0) for the top bars on the dashboard, settings, editor, group
+  management and trash screens: content scrolls under the bar and blurs as it passes behind it on
+  Android 12+.
+- Frosted Haze snackbars with a hairline glass border, and a Haze lock-screen card over the static
+  Signal-green blooms.
+- Frosted editor bottom dock (find/replace panel and formatting bar) that blurs the note text
+  behind it on Android 12+.
+- Settings cards now frost the ambient blooms behind them with minimal Haze (20 dp blur), removing
+  the flat plastic sheen.
+
+### Changed
+
+- Group management and trash rows are plain cards (`SurfaceElevated` with a 1 dp outline) for
+  readability, matching the dashboard note cards; note cards and editor text remain flat.
+- Android 11 and older keep flat fills for top bars, snackbars, the lock card and the editor dock.
+
 ## [1.4.0] - 2026-12-26
 
 ### Added
