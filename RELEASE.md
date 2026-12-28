@@ -64,12 +64,34 @@ unsigned APK that must be aligned and signed with `apksigner`.
    ```bash
    git tag -a v1.0.0 -m "Cyzer Notes v1.0.0"
    git push origin main v1.0.0
-   gh release create v1.0.0 \
+   gh release create v1.5.0 \
      --repo jorgeh-nemesis/CyzerNotes-FOSS \
-     --title "Cyzer Notes v1.0.0" \
-     --notes-file /tmp/opencode/CyzerNotes-v1.0.0-notes.md \
-     /tmp/opencode/CyzerNotes-v1.0.0.apk /tmp/opencode/SHA256SUMS.txt
+     --title "Cyzer Notes v1.5.0" \
+     --notes-file /tmp/opencode/CyzerNotes-v1.5.0-notes.md \
+     /tmp/opencode/CyzerNotes-v1.5.0.apk /tmp/opencode/SHA256SUMS.txt
    ```
 
-7. Re-download the published asset and repeat the signature and checksum
-   verification.
+   Create the release as a draft, upload the assets, then publish it, so the
+   publish event carries notes and assets together.
+
+7. The push and the published release trigger the
+   [Mirror to CyzerCorp](.github/workflows/mirror.yml) workflow, which copies
+   the tag and the release (notes + assets) to the download mirror
+   `CyzerCorp/CyzerNotes-FOSS`. Wait for it to finish, then confirm:
+
+   ```bash
+   gh run list --repo jorgeh-nemesis/CyzerNotes-FOSS --workflow mirror.yml --limit 3
+   gh release view v1.5.0 --repo CyzerCorp/CyzerNotes-FOSS
+   ```
+
+   If the release was edited or an asset was replaced after publishing, re-sync
+   it with:
+
+   ```bash
+   gh workflow run mirror.yml --repo jorgeh-nemesis/CyzerNotes-FOSS -f tag=v1.5.0
+   ```
+
+   Setup and token rotation live in [`docs/MIRROR.md`](docs/MIRROR.md).
+
+8. Re-download the published asset (from the mirror) and repeat the signature
+   and checksum verification.

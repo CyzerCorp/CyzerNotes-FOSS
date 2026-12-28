@@ -196,9 +196,17 @@ licensed under the SIL Open Font License 1.1; the license texts ship in
 
 ## Download
 
-The latest signed APK is published on GitHub Releases:
+The latest signed APK is published on GitHub Releases in the Cyzer
+organization:
 
-* [Latest Cyzer Notes release](https://github.com/jorgeh-nemesis/CyzerNotes-FOSS/releases/latest)
+* [CyzerCorp/CyzerNotes-FOSS · latest release](https://github.com/CyzerCorp/CyzerNotes-FOSS/releases/latest)
+
+[`CyzerCorp/CyzerNotes-FOSS`](https://github.com/CyzerCorp/CyzerNotes-FOSS) is a
+read-only download mirror of
+[`jorgeh-nemesis/CyzerNotes-FOSS`](https://github.com/jorgeh-nemesis/CyzerNotes-FOSS).
+Branches, tags and releases are synced automatically by
+[`mirror.yml`](.github/workflows/mirror.yml); issues and pull requests are
+handled in the canonical repository. See [`docs/MIRROR.md`](docs/MIRROR.md).
 
 Cyzer Notes requires Android 8.0 or newer (`minSdk 26`). If you previously
 installed a debug build, uninstall it before installing the release APK;
@@ -225,7 +233,9 @@ The certificate digest printed by `apksigner` must match the fingerprint above.
 Developed and maintained by **Cyzer**.
 
 * Website: [cyzer.com.br](https://cyzer.com.br)
-* Source / Issues: [GitHub Repository](https://github.com/jorgeh-nemesis/CyzerNotes-FOSS)
+* Source / Issues / Pull requests: [jorgeh-nemesis/CyzerNotes-FOSS](https://github.com/jorgeh-nemesis/CyzerNotes-FOSS)
+* Downloads: [CyzerCorp/CyzerNotes-FOSS](https://github.com/CyzerCorp/CyzerNotes-FOSS) (read-only mirror)
+* Mirror runbook: [`docs/MIRROR.md`](docs/MIRROR.md)
 
 ## License
 
