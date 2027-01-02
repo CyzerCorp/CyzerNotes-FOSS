@@ -4,7 +4,7 @@ An offline-first Android notes app built with Kotlin and Jetpack Compose — par
 
 Cyzer Notes stores plain notes, checklists and task lists in a local encrypted database. There is no account, no sync, no cloud and no telemetry.
 
-Current version: **1.5.0** (versionCode 7) · Android 8.0+ (`minSdk 26`) · `targetSdk 37`.
+Current version: **1.6.0** (versionCode 8) · Android 8.0+ (`minSdk 26`) · `targetSdk 37`.
 
 ## Screenshots
 
@@ -223,7 +223,7 @@ Verify a download:
 
 ```bash
 sha256sum -c SHA256SUMS.txt
-apksigner verify --print-certs CyzerNotes-v1.5.0.apk
+apksigner verify --print-certs CyzerNotes-v1.6.0.apk
 ```
 
 The certificate digest printed by `apksigner` must match the fingerprint above.

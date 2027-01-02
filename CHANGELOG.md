@@ -4,6 +4,35 @@ All notable changes to Cyzer Notes are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0] - 2027-01-01
+
+### Added
+
+- Formatting and find/replace toolbox upgrades: formatting buttons toggle their Markdown wrapper
+  and show an active state, Undo and Redo are separate buttons, Replace replaces only the current
+  match, and lists auto-continue only on an actual newline.
+- Markdown preview/renderer improvements: fenced code blocks, horizontal rules, checklists,
+  images and escaped characters; preview dialog grows with the screen and hides the keyboard.
+- Bare URLs typed in a note (for example `cyzer.com.br`, `www.example.com` or full `https://`
+  links) are auto-linked in the preview as tappable underlined links, and Markdown
+  `[label](url)` links now open externally when tapped. Trailing sentence punctuation and
+  e-mails/code spans stay plain text.
+- Smarter Link tool: selecting a bare URL and tapping Link converts it into a named link
+  (`[cyzer.com.br](https://cyzer.com.br)`) instead of nesting a placeholder inside it, trailing
+  punctuation is trimmed, and the empty-selection placeholder label is localized.
+- More toolbox actions: Insert divider, Insert code block and Insert table (rendered as aligned
+  rows in preview), Indent/Outdent buttons and menu entries, Move line up/down and Duplicate line.
+- Quote lines (`>`) continue on Enter with the same nesting depth and exit on an empty line.
+- Find & Replace gained Whole word (W) and Regular expression (.*) toggles; regex mode supports
+  replacement groups like `$1`.
+- Insert date uses the device locale's short date/time order, and `.md` exports normalize accents
+  and fall back to a timestamped `cyzer-note-yyyyMMdd-HHmm` name when the first line is empty.
+
+### Fixed
+
+- Text tools no longer mis-detect replacement text as list continuation, and stripMarkdown
+  handles checklists, images, fences and escaped punctuation.
+
 ## [1.5.0] - 2026-12-26
 
 ### Added

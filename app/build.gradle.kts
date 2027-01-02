@@ -13,13 +13,19 @@ android {
         applicationId = "com.cyzer.cyzernotes"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.5.0"
+        versionCode = 8
+        versionName = "1.6.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            // Side-by-side with the release app so UI previews never require uninstalling
+            // (and wiping the Keystore-backed data of) the user's installed build.
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
